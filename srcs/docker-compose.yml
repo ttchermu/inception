@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+   nginx:
+      container_name: nginx
+      build: ./requirements/nginx/
+      ports:
+         - "80:80"
+      depends_on:
+         - wordpress
+      volumes:
+         - wordpress:/var/www/html
+      networks:
+         - inception
+      env_file:
+         - .env
+      restart: always
