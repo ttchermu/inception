@@ -13,7 +13,14 @@ start:
 ls:
 	docker image ls
 	docker ps -a
+	docker volume ls
 
-fclean:
-	docker system prune -a -f
-	docker image prune -a -f
+compose:
+	docker compose -f srcs/docker-compose.yml up -d
+
+down:
+	docker compose -f srcs/docker-compose.yml down
+
+fclean: down
+	docker system prune -a -f --volumes
+	docker volume rm -f srcs_wordpress
