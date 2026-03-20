@@ -1,8 +1,17 @@
-version: "3.8"
-
 volumes:
-  mariadb:
-  wordpress:
+  wordpress_data:
+    driver: local
+    driver_opts:
+      type: "none"
+      o: "bind"
+      device: "/home/inceptionvm/data/wordpress"
+
+  mariadb_data:
+    driver: local
+    driver_opts:
+    type: "none"
+    o: "bind"
+    device: "/home/inceptionvm/data/mariadb"
 
 networks:
   inception:
@@ -18,7 +27,7 @@ services:
     depends_on:
       - wordpress
     volumes:
-      - wordpress:/var/www/html
+      - wordpress_data:/var/www/html
     networks:
       - inception
     env_file:
@@ -29,12 +38,10 @@ services:
     container_name: wordpress
     build: ./requirements/wordpress/
     image: wordpress:42
-    ports:
-      - "80:80"
     depends_on:
       - mariadb
     volumes:
-      - wordpress:/var/www/html
+      - wordpress_data:/var/www/html
     networks:
       - inception
     env_file:
@@ -45,10 +52,8 @@ services:
     container_name: mariadb
     build: ./requirements/mariadb/
     image: mariadb:42
-    ports:
-      - "80:80"
     volumes:
-      - /home/ttchermuinception/data/mariadb:/var/lib/mysql
+      - mariadb_data:/var/lib/mysql
     networks:
       - inception
     env_file:

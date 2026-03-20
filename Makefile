@@ -2,24 +2,25 @@
 default:
 	@echo "make ..."
 
-start:
-	docker build srcs/requirements/nginx -t nginx
-	docker build srcs/requirements/mariadb -t mariadb
-	docker build srcs/requirements/wordpress -t wordpress
-	docker run nginx
-	docker run mariadb
-	docker run wordpress
+install:
+	mkdir -p /home/inceptionvm/data/
+	mkdir -p /home/inceptionvm/data/wordpress
+	mkdir -p /home/inceptionvm/data/mariadb
 
 ls:
 	docker image ls
 	docker ps -a
 	docker volume ls
 
-compose:
+compose: install
 	docker compose -f srcs/docker-compose.yml up -d
 
 down:
-	docker compose -f srcs/docker-compose.yml down
+	docker compose -f srcs/docker-compose.yml down -v
+
+clean: down
+	docker system prune -a -f --volumes
+	docker volume rm -f srcs_wordpress
 
 fclean: down
 	docker system prune -a -f --volumes
