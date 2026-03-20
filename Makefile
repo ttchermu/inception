@@ -25,3 +25,5 @@ clean: down
 fclean: down
 	docker system prune -a -f --volumes
 	docker volume rm -f srcs_wordpress
+
+re: fclean compose
