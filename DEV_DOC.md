@@ -18,8 +18,8 @@ Ensure the host machine (VM or local environment) has the following installed:
 ### 3. Data Folders
 For persistent storage, explicit host paths are required.
 Running `make install` (which is automated via `make compose`) will create:
-- `/home/inceptionvm/data/wordpress`
-- `/home/inceptionvm/data/mariadb`
+- `/home/$(USER)/data/wordpress`
+- `/home/$(USER)/data/mariadb`
 
 ## Building and Launching the Project
 
@@ -36,7 +36,7 @@ Navigate to the root directory where the `Makefile` is located.
    ```bash
    make re
    ```
-   *(Warning: This will invoke `fclean` which deletes EVERYTHING, including the data folders under `/home/inceptionvm/data/` if run as `sudo rm -rf`.)*
+   *(Warning: This will invoke `fclean` which deletes EVERYTHING, including the data folders under `/home/$(USER)/data/` if run as `sudo rm -rf`.)*
 
 ## Managing Containers and Volumes
 
@@ -52,7 +52,7 @@ The `Makefile` wraps standard Docker commands for quick management:
   Runs `docker system prune -a -f --volumes` and explicitly removes the `srcs_wordpress` volume from Docker's internal registry. It **does not** delete the host data folder. Use this if Docker is acting clunky or disk space is low.
 
 - **Total Factory Reset (`make fclean`)**:
-  Executes `clean`, but additionally forcefully deletes the local persistent directories (`/home/inceptionvm/data/`). **All database and website progress will be lost.**
+  Executes `clean`, but additionally forcefully deletes the local persistent directories (`/home/$(USER)/data/`). **All database and website progress will be lost.**
 
 ## Project Data Storage and Persistence
 
@@ -66,8 +66,8 @@ volumes:
     driver_opts:
       type: "none"
       o: "bind"
-      device: "/home/inceptionvm/data/wordpress"
+      device: "/home/$(USER)/data/wordpress"
 ```
 
-- **Database Files**: Persistent storage for MariaDB is kept at `/home/inceptionvm/data/mariadb` and mounted to `/var/lib/mysql` inside the `mariadb` container.
-- **Website Files**: WordPress core files and user uploads are kept at `/home/inceptionvm/data/wordpress` and mounted to `/var/www/html` in both the `wordpress` and `nginx` containers.
+- **Database Files**: Persistent storage for MariaDB is kept at `/home/$(USER)/data/mariadb` and mounted to `/var/lib/mysql` inside the `mariadb` container.
+- **Website Files**: WordPress core files and user uploads are kept at `/home/$(USER)/data/wordpress` and mounted to `/var/www/html` in both the `wordpress` and `nginx` containers.

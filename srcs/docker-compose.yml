@@ -4,14 +4,14 @@ volumes:
     driver_opts:
       type: "none"
       o: "bind"
-      device: "/home/inceptionvm/data/wordpress"
+      device: "/home/${USER}/data/wordpress"
 
   mariadb_data:
     driver: local
     driver_opts:
       type: "none"
       o: "bind"
-      device: "/home/inceptionvm/data/mariadb"
+      device: "/home/${USER}/data/mariadb"
 
 networks:
   inception:

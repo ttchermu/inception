@@ -24,9 +24,9 @@ This section details the use of Docker and various design patterns implemented i
 - **Docker Network (Custom Bridge)** provides network isolation. In this project, a custom bridge network named `inception` is used. Containers communicate with each other securely using Docker's internal DNS (e.g., WordPress can reach MariaDB via the `mariadb` hostname). Only the ports explicitly mapped to the host (e.g., 443 for Nginx) are exposed externally.
 
 ### Docker Volumes vs Bind Mounts
-- **Bind Mounts** map an exact file or directory on the host machine to a directory in the container (e.g., `/home/inceptionvm/data/`). They are dependent on the host's exact filesystem structure.
+- **Bind Mounts** map an exact file or directory on the host machine to a directory in the container (e.g., `/home/$(USER)/data/`). They are dependent on the host's exact filesystem structure.
 - **Docker Volumes** are managed fully by Docker and abstracted away from the host's specific filesystem details.
-- *Our Implementation*: This project uses **Docker Volumes with a local driver and bind options**. This hybrid approach allows Docker to manage the volume object (`wordpress_data` and `mariadb_data`) while explicitly mapping the storage to `/home/inceptionvm/data/wordpress` and `/home/inceptionvm/data/mariadb`, ensuring data persists systematically on the host machine even if containers are destroyed.
+- *Our Implementation*: This project uses **Docker Volumes with a local driver and bind options**. This hybrid approach allows Docker to manage the volume object (`wordpress_data` and `mariadb_data`) while explicitly mapping the storage to `/home/$(USER)/data/wordpress` and `/home/$(USER)/data/mariadb`, ensuring data persists systematically on the host machine even if containers are destroyed.
 
 ## Instructions
 The project uses a `Makefile` to simplify setup and execution.

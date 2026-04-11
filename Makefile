@@ -1,11 +1,10 @@
-
 default:
 	@echo "make ..."
 
 install:
-	mkdir -p /home/inceptionvm/data/
-	mkdir -p /home/inceptionvm/data/wordpress
-	mkdir -p /home/inceptionvm/data/mariadb
+	mkdir -p /home/$(USER)/data/
+	mkdir -p /home/$(USER)/data/wordpress
+	mkdir -p /home/$(USER)/data/mariadb
 
 ls:
 	docker image ls
@@ -25,6 +24,6 @@ clean: down
 fclean: down
 	docker system prune -a -f --volumes
 	docker volume rm -f srcs_wordpress
-	sudo rm -rf /home/inceptionvm/data/
+	sudo rm -rf /home/$(USER)/data/
 
 re: fclean compose
